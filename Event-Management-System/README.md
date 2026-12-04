@@ -1,4 +1,4 @@
-# EventSys - Event Management System (Capstone Project)
+# Event Management System (Capstone Project)
 
 A full-stack role-based Event Management System built with ASP.NET Core 9 Web API, React (Vite), and MS SQL Server, featuring JWT authentication, capacity-controlled event booking, live reporting, and CI/CD automation.
 
