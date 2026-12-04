@@ -44,14 +44,19 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy(policy =>
+    options.AddDefaultPolicy(policy =>
     {
-        policy.AllowAnyOrigin("https://eventsys-capstone.onrender.com").AllowAnyHeader().AllowAnyMethod();
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
     });
 });
+
+
+
+
 
 
 var app = builder.Build();
