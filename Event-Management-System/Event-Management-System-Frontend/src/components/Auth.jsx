@@ -16,7 +16,7 @@ export const Auth = () => {
     setMessage('');
     try {
       if (isLogin) {
-        const res = await axios.post('http://localhost:5071/api/auth/login', {
+        const res = await axios.post('https://eventsys-capstone.onrender.com/api/auth/login', {
           email: formData.email,
           password: formData.password,
         });
@@ -24,7 +24,7 @@ export const Auth = () => {
         localStorage.setItem('user', JSON.stringify(res.data.user));
         window.location.href = '/events';
       } else {
-        await axios.post('http://localhost:5071/api/auth/register', formData);
+        await axios.post('https://eventsys-capstone.onrender.com/api/auth/register', formData);
         setMessage('Registration successful! Please login now.');
         setIsLogin(true);
       }
@@ -98,7 +98,7 @@ export const EventReport = () => {
   const [report, setReport] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5071/api/auth/report')
+    axios.get('https://eventsys-capstone.onrender.com/api/auth/report')
       .then((res) => setReport(res.data))
       .catch((err) => console.error('Report error:', err));
   }, []);

@@ -49,7 +49,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy(policy =>
     {
-        policy.AllowAnyOrigin("http://localhost:5173").AllowAnyHeader().AllowAnyMethod();
+        policy.AllowAnyOrigin("https://eventsys-capstone.onrender.com").AllowAnyHeader().AllowAnyMethod();
     });
 });
 

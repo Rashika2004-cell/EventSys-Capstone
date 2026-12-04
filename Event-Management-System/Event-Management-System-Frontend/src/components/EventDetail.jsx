@@ -15,7 +15,7 @@ const EventDetail = () => {
     const fetchEvents = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5071/api/event/getall"
+          "https://eventsys-capstone.onrender.com/api/event/getall"
         );
         setEvents(response.data);
       } catch (error) {
@@ -57,7 +57,7 @@ const EventDetail = () => {
 
     try {
       await axios.post(
-        `http://localhost:5071/api/attendee/add-attendee/${selectedEvent.id}`,
+        `https://eventsys-capstone.onrender.com/api/attendee/add-attendee/${selectedEvent.id}`,
         newAttendee
       );
       alert("Attendee added successfully!");

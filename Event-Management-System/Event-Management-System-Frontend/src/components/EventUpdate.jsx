@@ -26,7 +26,7 @@ const EventUpdate = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const response = await axios.get('http://localhost:5071/api/event/getall');
+        const response = await axios.get('https://eventsys-capstone.onrender.com/api/event/getall');
         setEvents(response.data);
       } catch (error) {
         console.error('Error fetching events:', error);
@@ -38,7 +38,7 @@ const EventUpdate = () => {
 
   const handleEventUpdate = async () => {
     try {
-      await axios.put(`http://localhost:5071/api/event/update-event/${selectedEvent.id}`, eventDetails);
+      await axios.put(`https://eventsys-capstone.onrender.com/api/event/update-event/${selectedEvent.id}`, eventDetails);
       alert('Event updated successfully!');
     } catch (error) {
       console.error('Error updating event:', error);
@@ -47,7 +47,7 @@ const EventUpdate = () => {
 
   const handleAttendeeUpdate = async () => {
     try {
-      await axios.put(`http://localhost:5071/api/attendee/${selectedEvent.id}/update/${selectedAttendee.id}`, {
+      await axios.put(`https://eventsys-capstone.onrender.com/api/attendee/${selectedEvent.id}/update/${selectedAttendee.id}`, {
         name: attendeeName,
       });
       alert('Attendee updated successfully!');
@@ -59,7 +59,7 @@ const EventUpdate = () => {
   const handleDelete = async () => {
     if (updateType === 'event') {
       try {
-        await axios.delete(`http://localhost:5071/api/event/${selectedEvent.id}`);
+        await axios.delete(`https://eventsys-capstone.onrender.com/api/event/${selectedEvent.id}`);
         alert('Event deleted successfully!');
         setEvents(events.filter(event => event.id !== selectedEvent.id));
       } catch (error) {
@@ -67,7 +67,7 @@ const EventUpdate = () => {
       }
     } else {
       try {
-        await axios.delete(`http://localhost:5071/api/attendee/${selectedEvent.id}/attendees/${selectedAttendee.id}`);
+        await axios.delete(`https://eventsys-capstone.onrender.com/api/attendee/${selectedEvent.id}/attendees/${selectedAttendee.id}`);
         alert('Attendee deleted successfully!');
         setSelectedEvent({
           ...selectedEvent,

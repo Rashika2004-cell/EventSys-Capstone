@@ -49,7 +49,7 @@ const EventCreate = () => {
     
     const formattedDate = new Date(formData.date).toISOString();
     try {
-      const response = await axios.post('http://localhost:5071/api/event/create', {
+      const response = await axios.post('https://eventsys-capstone.onrender.com/api/event/create', {
         ...formData,
         date: formattedDate,
       });
