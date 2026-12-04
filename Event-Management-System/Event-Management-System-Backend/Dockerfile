@@ -1,5 +1,5 @@
 # Use the .NET 8 SDK image to build the app
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 
 # Set the working directory
 WORKDIR /src
@@ -26,7 +26,7 @@ COPY ./nginx.conf /etc/nginx/nginx.conf
 EXPOSE 80 443
 
 # Use .NET runtime image to run the application
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS final
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS final
 
 WORKDIR /app
 
